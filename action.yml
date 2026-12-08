@@ -1,0 +1,41 @@
+name: 'LoadFocus Load Test Gate'
+description: 'Run (or pick) a LoadFocus load test, wait for it to finish, and fail the build if it breaches its pass/fail thresholds.'
+author: 'LoadFocus'
+branding:
+  icon: 'activity'
+  color: 'purple'
+inputs:
+  apikey:
+    description: 'LoadFocus API key (loadfocus-auth). Store as a secret.'
+    required: true
+  testname:
+    description: 'Name of the saved load test to run / evaluate.'
+    required: true
+  testtype:
+    description: 'Test type: k6, jmeter, or cloud.'
+    required: false
+    default: 'cloud'
+  teamid:
+    description: 'Team id (optional; defaults to the API key''s default team).'
+    required: false
+    default: ''
+  baseurl:
+    description: 'LoadFocus base URL.'
+    required: false
+    default: 'https://loadfocus.com'
+  trigger:
+    description: 'If true, start a new run; if false, evaluate the latest existing run.'
+    required: false
+    default: 'true'
+  timeout:
+    description: 'Max seconds to wait for the run to finish.'
+    required: false
+    default: '1800'
+outputs:
+  verdict:
+    description: "pass | fail | none"
+  testrunid:
+    description: 'The run id that was evaluated.'
+runs:
+  using: 'node24'
+  main: 'gate.js'
